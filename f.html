@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منوی کافه لوک</title>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --bg: #050402;
+            --card: #0f0c08;
+            --accent: #1c140d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg);
+            color: #e8d5b8;
+            line-height: 1.6;
+        }
+
+        /* هیرو بنر با لوگوی اصلی */
+        .hero {
+            background: linear-gradient(135deg, #0a0705, #1c140d);
+            text-align: center;
+            padding: 50px 15px 40px;
+            border-bottom: 8px solid var(--gold);
+        }
+
+        .logo {
+            max-width: 260px;
+            border-radius: 50%;
+            border: 8px solid var(--gold);
+            box-shadow: 0 0 60px rgba(212, 175, 55, 0.6);
+        }
+
+        .hero h1 {
+            margin: 20px 0 8px;
+            font-size: 3.1em;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #f5e8c8;
+        }
+
+        .hero p {
+            font-size: 1.3em;
+            color: var(--gold);
+        }
+
+        .header-info {
+            background: #0a0705;
+            padding: 16px 20px;
+            text-align: center;
+            border-bottom: 4px solid var(--gold);
+        }
+
+        .info {
+            font-size: 1.15em;
+            color: #d4af37;
+            margin: 6px 0;
+        }
+
+        /* جستجو */
+        .search-box {
+            padding: 15px 20px;
+            background: #0a0705;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 20px 16px 50px;
+            border: 2px solid var(--accent);
+            border-radius: 50px;
+            background: #050402;
+            color: white;
+            font-size: 1.1em;
+        }
+
+        .search-box input:focus {
+            border-color: var(--gold);
+        }
+
+        /* دسته‌بندی افقی */
+        .categories {
+            display: flex;
+            overflow-x: auto;
+            padding: 15px 10px;
+            background: #0a0705;
+            gap: 18px;
+            white-space: nowrap;
+            scrollbar-width: none;
+        }
+
+        .cat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 78px;
+            color: #b89e7e;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cat-item.active, .cat-item:hover {
+            color: var(--gold);
+        }
+
+        .cat-item i {
+            font-size: 2.3em;
+            margin-bottom: 6px;
+        }
+
+        /* آیتم‌ها */
+        .menu-section {
+            padding: 10px 15px 30px;
+        }
+
+        .item {
+            display: flex;
+            gap: 16px;
+            background: var(--card);
+            margin-bottom: 16px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+        }
+
+        .item img {
+            width: 135px;
+            height: 135px;
+            object-fit: cover;
+            border-radius: 0 16px 16px 0;
+        }
+
+        .item-details {
+            flex: 1;
+            padding: 16px;
+        }
+
+        .item-name {
+            font-size: 1.32em;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .item-desc {
+            font-size: 0.96em;
+            color: #b89e7e;
+            line-height: 1.65;
+            margin-bottom: 12px;
+        }
+
+        .price {
+            color: var(--gold);
+            font-size: 1.45em;
+            font-weight: 900;
+        }
+
+        .add-btn {
+            margin-top: 12px;
+            padding: 9px 24px;
+            background: var(--gold);
+            color: #050402;
+            border: none;
+            border-radius: 30px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px 20px 40px;
+            color: #66553f;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- هیرو بنر با لوگوی اصلی -->
+    <div class="hero">
+        <img src="https://i.ibb.co/nN4NpQ1v/your-logo.jpg" class="logo" alt="لوگوی کافه لوک">
+        <h1>کافه لوک</h1>
+        <p>طعم اصیل • تجربه لاکچری</p>
+    </div>
+
+    <!-- اطلاعات -->
+    <div class="header-info">
+        <p class="info">📍 بم • خیابان هادی ساعی • نبش کبابی شمرون</p>
+        <p class="info">🕒 ساعت کاری: ۷ صبح تا ۱۲ شب (همه روزه)</p>
+        <a href="https://www.instagram.com/look_coffeeshope" target="_blank" style="color:var(--gold); text-decoration:none;">
+            📸 @look_coffeeshope
+        </a>
+    </div>
+
+    <!-- جستجو -->
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="جستجوی نوشیدنی یا دسر..." onkeyup="filterMenu()">
+    </div>
+
+    <!-- دسته‌بندی‌های افقی -->
+    <div class="categories" id="categories"></div>
+
+    <!-- محتوای منو -->
+    <div class="menu-section" id="menuContent"></div>
+
+    <footer>
+        منوی دیجیتال کافه لوک • طراحی لاکچری مشکی-طلایی<br>
+        به‌روزرسانی: خرداد ۱۴۰۵
+    </footer>
+
+    <script>
+        const categories = [
+            {id: "all", name: "همه", icon: "🌟"},
+            {id: "hotcoffee", name: "قهوه گرم", icon: "☕"},
+            {id: "coldcoffee", name: "قهوه سرد", icon: "❄️"},
+            {id: "hotdrinks", name: "نوشیدنی گرم", icon: "🥛"},
+            {id: "herbal", name: "دمنوش", icon: "🌿"},
+            {id: "smoothie", name: "اسموتی", icon: "🥤"},
+            {id: "milkshake", name: "میلک شیک", icon: "🍦"},
+            {id: "mocktail", name: "ماکتیل", icon: "🍹"},
+            {id: "cake", name: "کیک", icon: "🍰"},
+            {id: "hookah", name: "قلیان", icon: "🚬"}
+        ];
+
+        const allItems = [
+            {cat: "hotcoffee", name: "اسپرسو سولو", desc: "۱۴گرم قهوه بلند مدیوم رست ۸۰-۲۰ پایه روبوستا یا ۱۰۰ درصد بلند فرش رست عربیکا", price: "۹۰-۱۱۰"},
+            {cat: "hotcoffee", name: "اسپرسو دوپیو", desc: "۲۲گرم قهوه بلند مدیوم رست ۸۰-۲۰ پایه روبوستا یا ۱۰۰ درصد بلند فرش رست عربیکا", price: "۱۰۰-۱۶۰"},
+            {cat: "hotcoffee", name: "اسپرسو ماکیاتو", desc: "اسپرسو به همراه فوم شیر", price: "۱۲۰"},
+            {cat: "hotcoffee", name: "آفاگاتو", desc: "اسپرسو به همراه دو اسکوپ بستی وانیل", price: "۱۵۰"},
+            {cat: "hotcoffee", name: "رومانو", desc: "اسپرسو به همراه اسلایس لیمو ترش", price: "۱۲۰"},
+            {cat: "hotcoffee", name: "آمریکانو", desc: "اسپرسو با ترکیب ۱ به ۳ آب جوش", price: "۱۰+اسپرسو"},
+            {cat: "hotcoffee", name: "لاته", desc: "اسپرسو به همراه شیر فوم گرفته شده", price: "۱۷۵"},
+            {cat: "hotcoffee", name: "لاته با سیروپ", desc: "اسپرسو به همراه فوم شیر طعم‌دار (نارگیل-فندق-کارامل)", price: "۱۸۵"},
+            {cat: "hotcoffee", name: "کاپوچینو", desc: "اسپرسو یا پودر قهوه فوری به همراه شیر فوم گرفته شده", price: "۱۶۰-۱۷۵"},
+            {cat: "hotcoffee", name: "کارامل ماکیاتو", desc: "اسپرسو به همراه شیر گرم ، سیروپ کارامل، فوم شیر", price: "۱۸۵"},
+            {cat: "hotcoffee", name: "موکا", desc: "اسپرسو به همراه شیر گرم ، سس شکلات، فوم شیر", price: "۱۸۵"},
+            {cat: "hotcoffee", name: "قهوه فوری (گلد)", desc: "پودر گلد به همراه شیر گرم", price: "۱۳۵"},
+
+            {cat: "coldcoffee", name: "آیس امریکانو", desc: "اسپرسو به همراه یخ و آب سرد", price: "۱۱۰-۱۳۰"},
+            {cat: "coldcoffee", name: "آیس لاته فندق", desc: "اسپرسو به همراه شیر و سیروپ فندق", price: "۲۳۰"},
+            {cat: "coldcoffee", name: "آیس لاته کارامل", desc: "اسپرسو به همراه شیر و سیروپ کارامل", price: "۲۱۰"},
+            {cat: "coldcoffee", name: "رد لیدی لاته", desc: "اسپرسو به همراه شیر و سیروپ توت فرنگی", price: "۲۱۵"},
+            {cat: "coldcoffee", name: "آیس موکا", desc: "اسپرسو به همراه شیر و سس شکلات یا شکلات کرم فندق", price: "۲۱۰"},
+            {cat: "coldcoffee", name: "آیس چاکلت", desc: "پودر شکلات به همراه یخ و شیر", price: "۲۰۰"},
+
+            {cat: "hotdrinks", name: "هات چاکلت", desc: "پودر شکلات به همراه شیر گرم", price: "۱۷۵"},
+            {cat: "hotdrinks", name: "نوتلا چاکلت", desc: "پودر شکلات به همراه شیر گرم و کرم شکلات فندقی", price: "۲۷۰"},
+            {cat: "hotdrinks", name: "ماسالا", desc: "پودر ماسالا و شیر گرم", price: "۱۵۰"},
+            {cat: "hotdrinks", name: "ماچا لاته", desc: "پودر ماچا به همراه شیر فوم گرفته شده", price: "۱۸۵"},
+            {cat: "hotdrinks", name: "چای کرک", desc: "پودر چای کرک زعفرانی به همراه شیر گرم", price: "۱۵۰"},
+
+            {cat: "herbal", name: "آرام جان", desc: "سنبل الطیب ، گاوزبان ، بهار نارنج ، بابونه به همراه یک شاخه نبات", price: "۱۲۰"},
+            {cat: "herbal", name: "فرح", desc: "اسطوخودوس ، بابونه ، آویشن ، بهار نارنج به همراه یک شاخه نبات", price: "۱۳۰"},
+            {cat: "herbal", name: "چای سیاه", desc: "چای سیاه لاهیجان به همراه یک شاخه نبات", price: "۸۰"},
+            {cat: "herbal", name: "چای سبز", desc: "چای سبز مرغوب به همراه یک شاخه نبات", price: "۸۰"},
+
+            {cat: "smoothie", name: "بنانا فروزن", desc: "موز فریز به همراه شیر و خامه و عسل", price: "۲۵۰"},
+            {cat: "smoothie", name: "منگو", desc: "انبه فریز به همراه ماست میوه ای شیر و خامه و عسل", price: "۲۷۰"},
+            {cat: "smoothie", name: "ملون", desc: "ترکیب طالبی ، هندوانه ، نعنا به همراه عسل", price: "۲۰۰"},
+            {cat: "smoothie", name: "بری میکس", desc: "ترکیب شاه توت و توت فرنگی ، خامه و عسل", price: "۲۳۰"},
+
+            {cat: "milkshake", name: "نوتلا", desc: "بستنی وانیل بهمراه شکلات نوتلا", price: "۲۷۰"},
+            {cat: "milkshake", name: "کیت کت", desc: "بستنی شکلات تیکه ای بهمراه بیسکوئیت کیت کت", price: "۲۵۰"},
+            {cat: "milkshake", name: "شوکوبانات", desc: "موز تازه ، بستنی وانیل ، کرم شکلاتی فندق، کره بادام زمینی + اسپرسو", price: "۲۷۰"},
+            {cat: "milkshake", name: "بادام زمینی", desc: "کره بادام زمینی مرغوب بهمراه بستنی وانیل", price: "۲۵۵"},
+            {cat: "milkshake", name: "لوتوس", desc: "کره بیسکوئیت لوتوس بهمراه بستنی وانیل", price: "۲۶۰"},
+            {cat: "milkshake", name: "موز نوتلا", desc: "موز تازه ، بستنی وانیل ، کرم شکلات نوتلا، سس فندق", price: "۲۵۰"},
+            {cat: "milkshake", name: "قهوه", desc: "بستنی وانیل بهمراه اسپرسو و سس شکلات مخصوص", price: "۲۴۰"},
+            {cat: "milkshake", name: "پینک یامی", desc: "بستنی توت فرنگی ، موز له شده بهمراه مغز گردو", price: "۲۵۰"},
+            {cat: "milkshake", name: "چیلی منگو", desc: "پوره انبه ، بستنی وانیل ، خامه بهمراه پودر فلفل قرمز", price: "۲۷۰"},
+            {cat: "milkshake", name: "کوکونات سالتد", desc: "شیر نارگیل ، بستنی وانیل کراملایز شده ، نمک دریا", price: "۲۵۰"},
+            {cat: "milkshake", name: "آدامس خرسی", desc: "بستنی وانیل ، کره بیسکوئیت ، سیروپ ادامس", price: "۲۳۰"},
+            {cat: "milkshake", name: "سنتی", desc: "بستنی زعفرانی ویژه ، خامه قنادی", price: "۲۷۰"},
+
+            {cat: "mocktail", name: "موهیتو", desc: "لیمو ، نعنا ، سودا", price: "۱۷۰"},
+            {cat: "mocktail", name: "پیناکولادا", desc: "سیروپ نارگیل ، نکتار اناناس ، سودا", price: "۱۷۰"},
+            {cat: "mocktail", name: "منگو دریم", desc: "سیروپ انبه ، نکتار انبه ، نکتار اناناس و شیر نارگیل", price: "۱۹۰"},
+            {cat: "mocktail", name: "مرساسویی", desc: "سیروپ بلوکاراسائو ، نکتار اناناس و نارگیل ، سودا", price: "۱۷۰"},
+            {cat: "mocktail", name: "بلادی", desc: "توت فرنگی ، نکتار پرتقال خونی، آب البالو و انگور قرمز", price: "۱۷۰"},
+            {cat: "mocktail", name: "اسپرسو مارتینی", desc: "اسپرسو دوپیو ، سیروپ کارامل و فندق", price: "۱۶۵"},
+            {cat: "mocktail", name: "اوشن ساید", desc: "سیروپ گرانادین ، سیروپ نارگیل ، سیروپ پشن فروت ، آب لیمو و نعنا", price: "۱۸۵"},
+            {cat: "mocktail", name: "خاتون", desc: "ترکیبی از عرقیجات گیاهی به همراه ختمی و تخم شربتی", price: "۱۶۰"},
+
+            {cat: "cake", name: "شکلاتی", desc: "", price: "۲۰۰"},
+            {cat: "cake", name: "رولتین", desc: "", price: "۱۳۰"},
+            {cat: "cake", name: "موکا", desc: "", price: "۲۵۰"},
+            {cat: "cake", name: "چیز کیک", desc: "", price: "۲۵۰"},
+
+            {cat: "hookah", name: "شب های مسکو", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "لاو", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "دوسیب", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "دوسیب آلبالو", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "نعنا ادامس", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "نعنا لیمو", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "یخ شراب", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "بیسکوئیت", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "تمشک بستنی", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "شلیل آلبالو", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "استوایی", desc: "", price: "۳۰۰"},
+            {cat: "hookah", name: "عربی ویژه", desc: "", price: "۵۰۰"}
+        ];
+
+        function renderCategories() {
+            const container = document.getElementById('categories');
+            container.innerHTML = '';
+            categories.forEach(cat => {
+                const div = document.createElement('div');
+                div.className = `cat-item ${cat.id === 'all' ? 'active' : ''}`;
+                div.innerHTML = `<i>${cat.icon}</i><span>${cat.name}</span>`;
+                div.onclick = () => filterByCategory(cat.id, div);
+                container.appendChild(div);
+            });
+        }
+
+        function filterByCategory(category, element) {
+            document.querySelectorAll('.cat-item').forEach(c => c.classList.remove('active'));
+            if (element) element.classList.add('active');
+
+            const container = document.getElementById('menuContent');
+            container.innerHTML = '';
+
+            const filtered = category === 'all' ? allItems : allItems.filter(item => item.cat === category);
+
+            filtered.forEach(item => {
+                const div = document.createElement('div');
+                div.className = 'item';
+                div.innerHTML = `
+                    <img src="" alt="${item.name}">
+                    <div class="item-details">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-desc">${item.desc}</div>
+                        <div class="price">${item.price} هزار تومان</div>
+                        <button class="add-btn" onclick="addToCart(this)">اضافه به سفارش</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function filterMenu() {
+            const term = document.getElementById('searchInput').value.trim().toLowerCase();
+            document.querySelectorAll('.item').forEach(item => {
+                item.style.display = item.textContent.toLowerCase().includes(term) ? '' : 'none';
+            });
+        }
+
+        function addToCart(btn) {
+            const original = btn.textContent;
+            btn.textContent = "✓ اضافه شد";
+            btn.style.background = "#4ade80";
+            setTimeout(() => {
+                btn.textContent = original;
+                btn.style.background = "";
+            }, 1800);
+        }
+
+        window.onload = () => {
+            renderCategories();
+            filterByCategory('all');
+        };
+    </script>
+</body>
+</html>
